@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Study Streak Tracker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: #E8E6E0;
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9B9B9B;
+    --accent: #C0392B;
+    --accent-soft: #FDECEA;
+    --gold: #D4973A;
+    --gold-soft: #FDF6EC;
+    --progress-bg: #E8E6E0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 640px;
+    margin: 0 auto 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .callout {
+    background: var(--gold-soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #5C4A1E;
+    margin-bottom: 16px;
+  }
+
+  .streak-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .streak-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -1px;
+  }
+
+  .streak-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .best-record {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .best-record b {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .month-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .month-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .nav-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .nav-btn:hover { background: var(--border); }
+
+  .month-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .month-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    background: var(--progress-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .month-box.done { background: var(--accent); color: white; }
+  .month-box.today { box-shadow: 0 0 0 2px var(--gold); }
+  .month-box:hover:not(.done) { background: #DDDBD4; }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    background: #F0EFEB;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border: 1px solid var(--border);
+  }
+
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .row-input {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    width: 100%;
+    outline: none;
+  }
+  .row-input:focus { color: var(--text-primary); }
+
+  select.row-input { cursor: pointer; }
+
+  .add-btn {
+    margin-top: 10px;
+    background: #EFEFED;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .add-btn:hover { background: #E0DED9; }
+
+  .loading {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-title">🔥 학습 트래커</div>
+  <div class="callout">매일 공부한 날을 클릭해서 체크하세요. 연속 달성 기록을 쌓아봐요!</div>
+
+  <div class="streak-row">
+    <div class="streak-num" id="streak-count">0</div>
+    <div class="streak-label">일 연속</div>
+    <div class="best-record">최고 기록: <b id="best-streak">0</b>일</div>
+  </div>
+
+  <div class="month-nav">
+    <button class="nav-btn" id="prev-month">‹</button>
+    <div class="month-label" id="month-label">로딩 중...</div>
+    <button class="nav-btn" id="next-month">›</button>
+  </div>
+
+  <div class="month-boxes" id="month-boxes">
+    <div class="loading">불러오는 중...</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📝 학습 기록</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:100px;">날짜</th>
+          <th style="width:70px;">시간(분)</th>
+          <th>오늘 공부한 내용</th>
+          <th style="width:90px;">기분</th>
+        </tr>
+      </thead>
+      <tbody id="log-body">
+        <tr><td colspan="4" class="loading">불러오는 중...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="add-btn" id="add-row">+ 행 추가</button>
+</div>
+
+<script>
+let viewYear, viewMonth;
+let checkedDays = new Set();
+let bestStreak = 0;
+let logs = [];
+
+const today = new Date();
+
+function ymKey(y, m) {
+  return y + '-' + String(m + 1).padStart(2, '0');
+}
+
+async function loadMonth(y, m) {
+  const key = 'streak-month:' + ymKey(y, m);
+  try {
+    const result = await window.storage.get(key);
+    return result ? JSON.parse(result.value) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function saveMonth(y, m, daysArray) {
+  const key = 'streak-month:' + ymKey(y, m);
+  try {
+    await window.storage.set(key, JSON.stringify(daysArray));
+  } catch (e) {
+    console.error('save failed', e);
+  }
+}
+
+async function loadBest() {
+  try {
+    const result = await window.storage.get('streak-best');
+    return result ? parseInt(result.value) : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+async function saveBest(val) {
+  try {
+    await window.storage.set('streak-best', String(val));
+  } catch (e) {}
+}
+
+async function loadLogs() {
+  try {
+    const result = await window.storage.get('study-logs');
+    return result ? JSON.parse(result.value) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function saveLogs() {
+  try {
+    await window.storage.set('study-logs', JSON.stringify(logs));
+  } catch (e) {
+    console.error('save logs failed', e);
+  }
+}
+
+async function renderMonth() {
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const container = document.getElementById('month-boxes');
+  container.innerHTML = '';
+
+  const isCurrentMonth = (viewYear === today.getFullYear() && viewMonth === today.getMonth());
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const box = document.createElement('div');
+    const isDone = checkedDays.has(d);
+    const isToday = isCurrentMonth && d === today.getDate();
+    box.className = 'month-box' + (isDone ? ' done' : '') + (isToday ? ' today' : '');
+    box.textContent = d;
+    box.onclick = () => toggleDay(d);
+    container.appendChild(box);
+  }
+
+  document.getElementById('month-label').textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+}
+
+async function toggleDay(d) {
+  if (checkedDays.has(d)) checkedDays.delete(d);
+  else checkedDays.add(d);
+
+  await saveMonth(viewYear, viewMonth, Array.from(checkedDays));
+  await renderMonth();
+  await updateStreak();
+}
+
+async function updateStreak() {
+  let streak = 0;
+  let cursorY = today.getFullYear();
+  let cursorM = today.getMonth();
+  let cursorD = today.getDate();
+  let monthCache = {};
+
+  async function getDaysForMonth(y, m) {
+    const k = ymKey(y, m);
+    if (monthCache[k]) return monthCache[k];
+    if (y === viewYear && m === viewMonth) {
+      monthCache[k] = checkedDays;
+      return checkedDays;
+    }
+    const arr = await loadMonth(y, m);
+    const set = new Set(arr);
+    monthCache[k] = set;
+    return set;
+  }
+
+  let guard = 0;
+  while (guard < 730) {
+    guard++;
+    const daysSet = await getDaysForMonth(cursorY, cursorM);
+    if (daysSet.has(cursorD)) {
+      streak++;
+      cursorD--;
+      if (cursorD < 1) {
+        cursorM--;
+        if (cursorM < 0) { cursorM = 11; cursorY--; }
+        cursorD = new Date(cursorY, cursorM + 1, 0).getDate();
+      }
+    } else {
+      break;
+    }
+  }
+
+  document.getElementById('streak-count').textContent = streak;
+
+  if (streak > bestStreak) {
+    bestStreak = streak;
+    await saveBest(bestStreak);
+  }
+  document.getElementById('best-streak').textContent = bestStreak;
+}
+
+function renderLogs() {
+  const tbody = document.getElementById('log-body');
+  tbody.innerHTML = '';
+
+  if (logs.length === 0) {
+    addLogRow();
+    return;
+  }
+
+  logs.forEach((log, idx) => {
+    const tr = buildLogRow(log, idx);
+    tbody.appendChild(tr);
+  });
+}
+
+function buildLogRow(log, idx) {
+  const tr = document.createElement('tr');
+
+  const dateTd = document.createElement('td');
+  const dateInput = document.createElement('input');
+  dateInput.className = 'row-input';
+  dateInput.placeholder = '2026-06-18';
+  dateInput.value = log.date || '';
+  dateInput.oninput = (e) => { logs[idx].date = e.target.value; saveLogs(); };
+  dateTd.appendChild(dateInput);
+
+  const minTd = document.createElement('td');
+  const minInput = document.createElement('input');
+  minInput.className = 'row-input';
+  minInput.type = 'number';
+  minInput.placeholder = '30';
+  minInput.value = log.minutes || '';
+  minInput.oninput = (e) => { logs[idx].minutes = e.target.value; saveLogs(); };
+  minTd.appendChild(minInput);
+
+  const contentTd = document.createElement('td');
+  const contentInput = document.createElement('input');
+  contentInput.className = 'row-input';
+  contentInput.placeholder = '오늘 공부한 내용을 입력하세요';
+  contentInput.value = log.content || '';
+  contentInput.oninput = (e) => { logs[idx].content = e.target.value; saveLogs(); };
+  contentTd.appendChild(contentInput);
+
+  const moodTd = document.createElement('td');
+  const moodSelect = document.createElement('select');
+  moodSelect.className = 'row-input';
+  ['😊 좋음', '😐 보통', '😓 힘듦'].forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    if (log.mood === opt) o.selected = true;
+    moodSelect.appendChild(o);
+  });
+  moodSelect.onchange = (e) => { logs[idx].mood = e.target.value; saveLogs(); };
+  moodTd.appendChild(moodSelect);
+
+  tr.appendChild(dateTd);
+  tr.appendChild(minTd);
+  tr.appendChild(contentTd);
+  tr.appendChild(moodTd);
+  return tr;
+}
+
+function addLogRow() {
+  logs.push({ date: '', minutes: '', content: '', mood: '😊 좋음' });
+  saveLogs();
+  const tbody = document.getElementById('log-body');
+  const tr = buildLogRow(logs[logs.length - 1], logs.length - 1);
+  tbody.appendChild(tr);
+}
+
+document.getElementById('add-row').onclick = addLogRow;
+
+document.getElementById('prev-month').onclick = async () => {
+  viewMonth--;
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  checkedDays = new Set(await loadMonth(viewYear, viewMonth));
+  await renderMonth();
+};
+
+document.getElementById('next-month').onclick = async () => {
+  viewMonth++;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  checkedDays = new Set(await loadMonth(viewYear, viewMonth));
+  await renderMonth();
+};
+
+async function init() {
+  viewYear = today.getFullYear();
+  viewMonth = today.getMonth();
+  checkedDays = new Set(await loadMonth(viewYear, viewMonth));
+  bestStreak = await loadBest();
+  logs = await loadLogs();
+
+  await renderMonth();
+  await updateStreak();
+  renderLogs();
+}
+
+init();
+</script>
+</body>
+</html>
