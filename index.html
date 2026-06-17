@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🍁 캐나다 워킹홀리데이 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: #E8E6E0;
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9B9B9B;
+    --accent: #C0392B;       /* 단풍 빨강 */
+    --accent-soft: #FDECEA;
+    --gold: #D4973A;
+    --gold-soft: #FDF6EC;
+    --green: #2D6A4F;
+    --green-soft: #EBF5F0;
+    --tag-bg: #EFEFED;
+    --progress-bg: #E8E6E0;
+    --sidebar-w: 220px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: #EFEFED;
+    padding: 28px 16px;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-left: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-section {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin: 20px 0 8px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: #E0DED9;
+    color: var(--text-primary);
+  }
+  .nav-item.active { font-weight: 500; color: var(--accent); }
+
+  /* Main */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 820px;
+    padding: 48px 56px 80px;
+  }
+
+  /* Cover / Header */
+  .cover {
+    background: linear-gradient(135deg, #1B1B1B 0%, #3D1C1C 50%, #C0392B 100%);
+    height: 200px;
+    margin: -48px -56px 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px 56px;
+    border-radius: 0 0 2px 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '🍁';
+    position: absolute;
+    font-size: 180px;
+    right: 40px;
+    top: 10px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .page-emoji { font-size: 48px; line-height: 1; margin-bottom: 12px; }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 6px;
+  }
+
+  /* Properties bar */
+  .properties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 28px;
+  }
+
+  .prop-item { display: flex; align-items: center; gap: 8px; }
+  .prop-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  .prop-value { font-size: 13px; color: var(--text-secondary); }
+  .tag {
+    background: var(--tag-bg);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .tag.red { background: var(--accent-soft); color: var(--accent); }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.gold { background: var(--gold-soft); color: var(--gold); }
+
+  /* Section */
+  .section { margin-top: 40px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .section-icon { font-size: 20px; }
+
+  /* Divider */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--gold-soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #5C4A1E;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .callout-icon { flex-shrink: 0; }
+
+  /* Progress */
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    background: var(--progress-bg);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width 0.6s ease;
+  }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 6px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background 0.12s;
+    cursor: pointer;
+  }
+  .check-item:hover { background: #F0EFEB; }
+
+  .check-item input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item label {
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .check-item.checked label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .check-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 14px 0 6px 10px;
+  }
+
+  /* Budget table */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .budget-table th {
+    background: #F0EFEB;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .budget-table td {
+    padding: 11px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  .budget-table tr:hover td { background: #FAFAF8; }
+  .budget-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .budget-total td {
+    font-weight: 700;
+    color: var(--text-primary);
+    background: #F7F6F3;
+    border-top: 2px solid var(--border);
+  }
+
+  /* Budget summary cards */
+  .budget-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .budget-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .budget-card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .budget-card-amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+  .budget-card-amount.accent { color: var(--accent); }
+  .budget-card-amount.green { color: var(--green); }
+  .budget-card-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Language tracker */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .lang-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-row { margin-bottom: 12px; }
+
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+
+  .skill-bar {
+    background: var(--progress-bg);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  .fill-red { background: var(--accent); }
+  .fill-gold { background: var(--gold); }
+  .fill-green { background: var(--green); }
+  .fill-blue { background: #3A7BBF; }
+
+  /* Weekly plan */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .day-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .day-name {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .day-task {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  .day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin: 6px auto 4px;
+  }
+
+  /* Study log */
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .log-table th {
+    background: #F0EFEB;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+  }
+  .log-table td {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .log-table tr:hover td { background: #FAFAF8; }
+
+  .input-cell {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    width: 100%;
+    outline: none;
+    cursor: text;
+  }
+  .input-cell:focus {
+    color: var(--text-primary);
+  }
+
+  /* Month progress */
+  .month-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .month-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    background: var(--progress-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .month-box.done { background: var(--accent); color: white; }
+  .month-box.current { background: var(--gold); color: white; }
+  .month-box:hover:not(.done):not(.current) { background: #DDDBD4; }
+
+  .streak-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -1px;
+  }
+
+  .streak-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  /* D-day banner */
+  .dday-banner {
+    background: linear-gradient(135deg, #1B1B1B, #3D1C1C);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    margin-top: 24px;
+  }
+  .dday-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .dday-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+  .dday-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+  .dday-right { text-align: right; }
+  .dday-dest { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .dday-date {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .main { margin-left: 0; padding: 24px 20px 60px; }
+    .sidebar { display: none; }
+    .cover { margin: -24px -20px 0; padding: 20px; height: 160px; }
+    .budget-cards { grid-template-columns: 1fr 1fr; }
+    .lang-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .dday-banner { flex-direction: column; gap: 12px; text-align: center; }
+    .dday-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">🍁 WHC 2027</div>
+
+    <div class="nav-section">메인</div>
+    <a href="#overview" class="nav-item active">🏠 홈</a>
+
+    <div class="nav-section">섹션</div>
+    <a href="#checklist" class="nav-item">✅ 준비 체크리스트</a>
+    <a href="#budget" class="nav-item">💰 예산 계획</a>
+    <a href="#language" class="nav-item">📚 언어 공부 계획</a>
+    <a href="#tracker" class="nav-item">🔥 학습 트래커</a>
+
+    <div class="nav-section">빠른 메모</div>
+    <div style="background:#E8E6E0;border-radius:6px;padding:10px 12px;font-size:12px;color:var(--text-secondary);line-height:1.6;">
+      출발까지<br>
+      <span style="font-weight:700;color:var(--accent);font-size:15px;" id="sidebar-dday">-일</span>
+      남았어요 ✈️
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="overview">
+
+    <!-- Cover -->
+    <div class="cover">
+      <div>
+        <div class="page-emoji">🍁</div>
+        <div class="page-title">캐나다 워킹홀리데이</div>
+        <div class="page-subtitle">2027년 9월 · Canada Working Holiday</div>
+      </div>
+    </div>
+
+    <!-- Properties -->
+    <div class="properties">
+      <div class="prop-item">
+        <span class="prop-label">📅 출발 예정</span>
+        <span class="prop-value">2027년 9월</span>
+      </div>
+      <div class="prop-item">
+        <span class="prop-label">🌍 목적지</span>
+        <span class="prop-value">캐나다</span>
+      </div>
+      <div class="prop-item">
+        <span class="prop-label">상태</span>
+        <span class="tag gold">📋 준비 중</span>
+      </div>
+      <div class="prop-item">
+        <span class="prop-label">전체 진행률</span>
+        <span class="tag red">8%</span>
+      </div>
+    </div>
+
+    <!-- D-Day Banner -->
+    <div class="dday-banner">
+      <div>
+        <div class="dday-label">출발까지 남은 날</div>
+        <div class="dday-count" id="dday-count">-</div>
+        <div class="dday-sub">일 남았습니다</div>
+      </div>
+      <div class="dday-right">
+        <div class="dday-dest">✈️ 목적지</div>
+        <div class="dday-date">Canada 🇨🇦</div>
+        <div class="dday-sub" style="text-align:right;">2027년 9월 1일 기준</div>
+      </div>
+    </div>
+
+    <hr class="divider" id="checklist" />
+
+    <!-- Checklist Section -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">✅</span>
+        <span class="section-title">준비 체크리스트</span>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <span>체크박스를 클릭하면 완료 처리돼요. 출발 전까지 하나씩 체크해 나가요!</span>
+      </div>
+
+      <div class="progress-label">
+        <span>전체 진행률</span>
+        <span id="check-percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="check-bar" style="width:0%"></div>
+      </div>
+
+      <div class="check-group-title">📄 비자 및 서류</div>
+      <div class="checklist" id="checklist-items">
+        <div class="check-item" data-id="c1">
+          <input type="checkbox" id="c1" />
+          <label for="c1">워킹홀리데이 비자 신청 (IEC 풀 오픈 시즌 확인)</label>
+        </div>
+        <div class="check-item" data-id="c2">
+          <input type="checkbox" id="c2" />
+          <label for="c2">여권 유효기간 확인 (워홀 기간 + 6개월 이상)</label>
+        </div>
+        <div class="check-item" data-id="c3">
+          <input type="checkbox" id="c3" />
+          <label for="c3">영문 잔액증명서 발급</label>
+        </div>
+        <div class="check-item" data-id="c4">
+          <input type="checkbox" id="c4" />
+          <label for="c4">범죄경력조회서 (영문) 발급</label>
+        </div>
+        <div class="check-item" data-id="c5">
+          <input type="checkbox" id="c5" />
+          <label for="c5">건강보험 가입 확인 / 여행자 보험 준비</label>
+        </div>
+
+        <div class="check-group-title" style="margin-top:16px;">💳 금융 준비</div>
+        <div class="check-item" data-id="c6">
+          <input type="checkbox" id="c6" />
+          <label for="c6">캐나다 도착 후 개설할 은행 리서치 (Scotiabank, TD 등)</label>
+        </div>
+        <div class="check-item" data-id="c7">
+          <input type="checkbox" id="c7" />
+          <label for="c7">해외 결제 카드 발급 (트래블월렛, 하나 GLN 등)</label>
+        </div>
+        <div class="check-item" data-id="c8">
+          <input type="checkbox" id="c8" />
+          <label for="c8">초기 생활비 환전 (CAD $1,500~2,000 목표)</label>
+        </div>
+
+        <div class="check-group-title" style="margin-top:16px;">✈️ 출국 준비</div>
+        <div class="check-item" data-id="c9">
+          <input type="checkbox" id="c9" />
+          <label for="c9">항공권 예약</label>
+        </div>
+        <div class="check-item" data-id="c10">
+          <input type="checkbox" id="c10" />
+          <label for="c10">첫 달 숙소 예약 (게스트하우스 or Airbnb)</label>
+        </div>
+        <div class="check-item" data-id="c11">
+          <input type="checkbox" id="c11" />
+          <label for="c11">캐나다 유심 or 로밍 준비 (Fido, Koodo 등 조사)</label>
+        </div>
+        <div class="check-item" data-id="c12">
+          <input type="checkbox" id="c12" />
+          <label for="c12">캐나다 소득세 번호(SIN) 신청 방법 숙지</label>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" id="budget" />
+
+    <!-- Budget Section -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">💰</span>
+        <span class="section-title">예산 / 비용 계획</span>
+      </div>
+
+      <div class="budget-cards">
+        <div class="budget-card">
+          <div class="budget-card-label">목표 출국 자금</div>
+          <div class="budget-card-amount accent">₩ 1,000만</div>
+          <div class="budget-card-sub">CAD $10,000 기준</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-card-label">현재 저축액</div>
+          <div class="budget-card-amount" id="current-savings">₩ 0</div>
+          <div class="budget-card-sub" style="color:var(--accent);" id="savings-pct">0% 달성</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-card-label">월 생활비 예상</div>
+          <div class="budget-card-amount green">CAD $2,000</div>
+          <div class="budget-card-sub">약 ₩ 200만/월</div>
+        </div>
+      </div>
+
+      <!-- Savings input -->
+      <div style="background:var(--gold-soft);border:1px solid #E8C97A;border-radius:8px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:14px;color:#5C4A1E;font-weight:500;">💸 현재 저축액 입력:</span>
+        <input type="number" id="savings-input" placeholder="0" min="0" step="10"
+          style="background:white;border:1px solid #E8C97A;border-radius:6px;padding:6px 12px;font-family:inherit;font-size:14px;color:var(--text-primary);width:160px;outline:none;" />
+        <span style="font-size:13px;color:#5C4A1E;">만원</span>
+      </div>
+
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>분류</th>
+            <th>예상 비용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>항공권</td><td><span class="tag">출국</span></td><td>₩ 80~120만</td></tr>
+          <tr><td>비자 신청비</td><td><span class="tag">서류</span></td><td>CAD $156</td></tr>
+          <tr><td>초기 숙소 (1개월)</td><td><span class="tag red">현지</span></td><td>CAD $800~1,200</td></tr>
+          <tr><td>초기 생활비</td><td><span class="tag red">현지</span></td><td>CAD $500~800</td></tr>
+          <tr><td>여행자 보험 (1년)</td><td><span class="tag">서류</span></td><td>₩ 30~50만</td></tr>
+          <tr><td>유심 / 통신비</td><td><span class="tag red">현지</span></td><td>CAD $40~60/월</td></tr>
+          <tr><td>어학원 (선택)</td><td><span class="tag green">교육</span></td><td>CAD $300~800</td></tr>
+          <tr><td>비상 예비금</td><td><span class="tag">기타</span></td><td>CAD $1,500</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="budget-total">
+            <td colspan="2">출국 전 필요 자금 (최소)</td>
+            <td>CAD $5,000~7,000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <hr class="divider" id="language" />
+
+    <!-- Language Study Plan -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">📚</span>
+        <span class="section-title">언어 공부 계획</span>
+      </div>
+
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-card-title">📊 현재 영어 실력 자가 평가</div>
+
+          <div class="skill-row">
+            <div class="skill-label"><span>말하기 (Speaking)</span><span id="sp-val">40%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-red" id="sp-bar" style="width:40%"></div></div>
+            <input type="range" min="0" max="100" value="40" id="sp-range"
+              style="width:100%;accent-color:var(--accent);margin-top:4px;" />
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label"><span>듣기 (Listening)</span><span id="li-val">50%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-gold" id="li-bar" style="width:50%"></div></div>
+            <input type="range" min="0" max="100" value="50" id="li-range"
+              style="width:100%;accent-color:var(--gold);margin-top:4px;" />
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label"><span>읽기 (Reading)</span><span id="re-val">60%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-blue" id="re-bar" style="width:60%"></div></div>
+            <input type="range" min="0" max="100" value="60" id="re-range"
+              style="width:100%;accent-color:#3A7BBF;margin-top:4px;" />
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label"><span>쓰기 (Writing)</span><span id="wr-val">45%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-green" id="wr-bar" style="width:45%"></div></div>
+            <input type="range" min="0" max="100" value="45" id="wr-range"
+              style="width:100%;accent-color:var(--green);margin-top:4px;" />
+          </div>
+        </div>
+
+        <div class="lang-card">
+          <div class="lang-card-title">🎯 출발 전 목표</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--accent-soft);border-radius:8px;padding:12px;">
+              <div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px;">IELTS / OPIc 목표</div>
+              <div style="font-size:13px;color:var(--text-secondary);">IELTS 5.5+ 또는 OPIc IM2 이상</div>
+            </div>
+            <div style="background:var(--green-soft);border-radius:8px;padding:12px;">
+              <div style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:4px;">현지 적응 영어</div>
+              <div style="font-size:13px;color:var(--text-secondary);">일상 대화, 전화 통화, 직장 인터뷰 가능 수준</div>
+            </div>
+            <div style="background:var(--gold-soft);border-radius:8px;padding:12px;">
+              <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:4px;">단어 목표</div>
+              <div style="font-size:13px;color:var(--text-secondary);">일상 단어 3,000개 + 직종별 전문 단어</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Schedule -->
+      <div style="margin-top:20px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text-secondary);">📅 주간 학습 루틴</div>
+        <div class="week-grid">
+          <div class="day-cell">
+            <div class="day-name">MON</div>
+            <div class="day-dot" style="background:var(--accent);"></div>
+            <div class="day-task">단어<br>암기<br>30분</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TUE</div>
+            <div class="day-dot" style="background:#3A7BBF;"></div>
+            <div class="day-task">영어<br>듣기<br>30분</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">WED</div>
+            <div class="day-dot" style="background:var(--gold);"></div>
+            <div class="day-task">회화<br>연습<br>30분</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">THU</div>
+            <div class="day-dot" style="background:var(--accent);"></div>
+            <div class="day-task">단어<br>복습<br>30분</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">FRI</div>
+            <div class="day-dot" style="background:var(--green);"></div>
+            <div class="day-task">영문<br>읽기<br>30분</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SAT</div>
+            <div class="day-dot" style="background:#3A7BBF;"></div>
+            <div class="day-task">영화<br>쉐도잉<br>1시간</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SUN</div>
+            <div class="day-dot" style="background:#DDDBD4;"></div>
+            <div class="day-task" style="color:var(--text-muted);">자유<br>복습</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" id="tracker" />
+
+    <!-- Learning Tracker -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">🔥</span>
+        <span class="section-title">학습 트래커</span>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">🔥</span>
+        <span>매일 공부한 날을 클릭해서 체크하세요. 연속 달성 기록을 쌓아봐요!</span>
+      </div>
+
+      <!-- Streak -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:20px;">
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">🔥 현재 연속 달성</div>
+        <div class="streak-row">
+          <div class="streak-num" id="streak-count">0</div>
+          <div style="font-size:14px;color:var(--text-secondary);">일 연속</div>
+          <div style="margin-left:auto;font-size:12px;color:var(--text-muted);">최고 기록: <span id="best-streak" style="font-weight:700;color:var(--gold);">0</span>일</div>
+        </div>
+
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">이번 달 달성 현황 (클릭으로 체크)</div>
+        <div class="month-boxes" id="month-boxes"></div>
+      </div>
+
+      <!-- Study Log Table -->
+      <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text-secondary);">📝 학습 기록</div>
+      <table class="log-table" id="log-table">
+        <thead>
+          <tr>
+            <th style="width:90px;">날짜</th>
+            <th style="width:70px;">시간(분)</th>
+            <th>오늘 공부한 내용</th>
+            <th style="width:80px;">기분</th>
+          </tr>
+        </thead>
+        <tbody id="log-body">
+          <tr>
+            <td><input class="input-cell" placeholder="2026-06-01" /></td>
+            <td><input class="input-cell" type="number" placeholder="30" /></td>
+            <td><input class="input-cell" placeholder="오늘 공부한 내용을 입력하세요" /></td>
+            <td>
+              <select style="background:transparent;border:none;font-family:inherit;font-size:13px;color:var(--text-secondary);outline:none;cursor:pointer;">
+                <option>😊 좋음</option>
+                <option>😐 보통</option>
+                <option>😓 힘듦</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><input class="input-cell" placeholder="2026-06-02" /></td>
+            <td><input class="input-cell" type="number" placeholder="30" /></td>
+            <td><input class="input-cell" placeholder="오늘 공부한 내용을 입력하세요" /></td>
+            <td>
+              <select style="background:transparent;border:none;font-family:inherit;font-size:13px;color:var(--text-secondary);outline:none;cursor:pointer;">
+                <option>😊 좋음</option>
+                <option>😐 보통</option>
+                <option>😓 힘듦</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><input class="input-cell" placeholder="2026-06-03" /></td>
+            <td><input class="input-cell" type="number" placeholder="30" /></td>
+            <td><input class="input-cell" placeholder="오늘 공부한 내용을 입력하세요" /></td>
+            <td>
+              <select style="background:transparent;border:none;font-family:inherit;font-size:13px;color:var(--text-secondary);outline:none;cursor:pointer;">
+                <option>😊 좋음</option>
+                <option>😐 보통</option>
+                <option>😓 힘듦</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button onclick="addLogRow()"
+        style="margin-top:10px;background:var(--tag-bg);border:1px solid var(--border);border-radius:6px;padding:7px 14px;font-family:inherit;font-size:13px;color:var(--text-secondary);cursor:pointer;transition:background 0.15s;"
+        onmouseover="this.style.background='#E0DED9'" onmouseout="this.style.background='var(--tag-bg)'">
+        + 행 추가
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-top:48px;font-size:12px;color:var(--text-muted);">
+      🍁 캐나다 워킹홀리데이 2027 · 열심히 준비해서 멋진 경험 만들어요!
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // D-Day
+  function calcDDay() {
+    const target = new Date('2027-09-01');
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    document.getElementById('dday-count').textContent = diff > 0 ? diff : 0;
+    document.getElementById('sidebar-dday').textContent = (diff > 0 ? diff : 0) + '일';
+  }
+  calcDDay();
+
+  // Checklist progress
+  function updateCheckProgress() {
+    const items = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+    let done = 0;
+    items.forEach(cb => {
+      const row = cb.closest('.check-item');
+      if (cb.checked) { done++; row.classList.add('checked'); }
+      else row.classList.remove('checked');
+    });
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('check-percent').textContent = pct + '%';
+    document.getElementById('check-bar').style.width = pct + '%';
+  }
+  document.querySelectorAll('#checklist-items input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', updateCheckProgress);
+  });
+  updateCheckProgress();
+
+  // Savings
+  const savingsInput = document.getElementById('savings-input');
+  savingsInput.addEventListener('input', function() {
+    const val = parseInt(this.value) || 0;
+    document.getElementById('current-savings').textContent = '₩ ' + val.toLocaleString() + '만';
+    const pct = Math.min(100, Math.round((val / 1000) * 100));
+    document.getElementById('savings-pct').textContent = pct + '% 달성';
+  });
+
+  // Skill sliders
+  [
+    ['sp','fill-red'],['li','fill-gold'],['re','fill-blue'],['wr','fill-green']
+  ].forEach(([id]) => {
+    const range = document.getElementById(id+'-range');
+    const bar = document.getElementById(id+'-bar');
+    const val = document.getElementById(id+'-val');
+    range.addEventListener('input', function() {
+      bar.style.width = this.value + '%';
+      val.textContent = this.value + '%';
+    });
+  });
+
+  // Month tracker
+  const today = new Date();
+  const daysInMonth = new Date(today.getFullYear(), today.getMonth()+1, 0).getDate();
+  const container = document.getElementById('month-boxes');
+  let checked = new Set();
+  let bestStreak = 0;
+
+  function renderMonthBoxes() {
+    container.innerHTML = '';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const box = document.createElement('div');
+      box.className = 'month-box' + (checked.has(d) ? ' done' : '') + (d === today.getDate() && !checked.has(d) ? ' current' : '');
+      box.textContent = d;
+      box.onclick = () => {
+        if (checked.has(d)) checked.delete(d);
+        else checked.add(d);
+        updateStreak();
+        renderMonthBoxes();
+      };
+      container.appendChild(box);
+    }
+  }
+
+  function updateStreak() {
+    let streak = 0, max = 0, cur = 0;
+    for (let d = 1; d <= today.getDate(); d++) {
+      if (checked.has(d)) { cur++; max = Math.max(max, cur); }
+      else cur = 0;
+    }
+    // current streak from today backwards
+    streak = 0;
+    for (let d = today.getDate(); d >= 1; d--) {
+      if (checked.has(d)) streak++;
+      else break;
+    }
+    if (max > bestStreak) bestStreak = max;
+    document.getElementById('streak-count').textContent = streak;
+    document.getElementById('best-streak').textContent = bestStreak;
+  }
+
+  renderMonthBoxes();
+
+  // Add log row
+  function addLogRow() {
+    const tbody = document.getElementById('log-body');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="input-cell" placeholder="날짜" /></td>
+      <td><input class="input-cell" type="number" placeholder="30" /></td>
+      <td><input class="input-cell" placeholder="오늘 공부한 내용을 입력하세요" /></td>
+      <td>
+        <select style="background:transparent;border:none;font-family:inherit;font-size:13px;color:var(--text-secondary);outline:none;cursor:pointer;">
+          <option>😊 좋음</option>
+          <option>😐 보통</option>
+          <option>😓 힘듦</option>
+        </select>
+      </td>`;
+    tbody.appendChild(tr);
+  }
+
+  // Smooth scroll for nav
+  document.querySelectorAll('.nav-item[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
